@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101513" />
+    <meta name="description" content="Навчальний вебпроєкт: 18 практичних робіт з HTML, CSS та JavaScript." />
+    <title>WEB/18 — практикум веброзробки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="WEB/18 — на початок"><span class="brand-mark">W</span><span>WEB<span class="brand-slash">/</span>18</span></a>
+      <button class="menu-toggle" aria-label="Відкрити меню" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Основна навігація">
+        <a href="#route">Маршрут</a><a href="#lab">Інтерактивна лабораторія</a><a href="#about">Про проєкт</a>
+      </nav>
+      <a class="top-cta" href="#route">Дослідити <span>↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero section-wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> ОСНОВИ WEB-РОЗРОБКИ <span class="eyebrow-line"></span> 18 ПРАКТИК</div>
+          <h1>Від першого<br />тега до <span class="outline-word">живого</span><br />інтерфейсу<span class="green-dot">.</span></h1>
+          <p class="hero-lede">Навчальний маршрут, у якому HTML задає структуру, CSS формує характер, а JavaScript додає взаємодію.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#route">Пройти маршрут <span>↓</span></a><a class="text-link" href="#lab">Одразу до демо <span>↗</span></a></div>
+          <div class="hero-meta"><span class="mono">КУРСОВИЙ ПРОЄКТ</span><span class="meta-divider"></span><span>Навчальний сайт-практикум</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Схема шарів вебсторінки">
+          <div class="visual-grid"></div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="code-window">
+            <div class="window-bar"><span></span><span></span><span></span><i>index.html</i><b>•••</b></div>
+            <div class="code-lines"><p><em>01</em> <span class="code-purple">&lt;main&gt;</span></p><p><em>02</em> &nbsp;&nbsp;<span class="code-orange">&lt;section</span> <span class="code-green">class</span>=<span class="code-yellow">"hero"</span><span class="code-orange">&gt;</span></p><p><em>03</em> &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-purple">&lt;h1&gt;</span>Ідея → інтерфейс<span class="code-purple">&lt;/h1&gt;</span></p><p><em>04</em> &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-purple">&lt;button&gt;</span>Запустити<span class="code-purple">&lt;/button&gt;</span></p><p><em>05</em> &nbsp;&nbsp;<span class="code-orange">&lt;/section&gt;</span></p><p><em>06</em> <span class="code-purple">&lt;/main&gt;</span></p></div>
+            <div class="window-footer"><span><b class="live-dot"></b> LIVE PREVIEW</span><span>HTML · CSS · JS</span></div>
+          </div>
+          <div class="float-card float-card-a"><span class="float-icon">&lt;/&gt;</span><span><b>18</b><small>практичних кроків</small></span></div>
+          <div class="float-card float-card-b"><span class="float-icon green-icon">✳</span><span><b>01 → ∞</b><small>ідея стає сайтом</small></span></div>
+          <div class="hero-index mono">01 / 18</div>
+        </div>
+        <div class="hero-bottom"><span>СТРУКТУРА</span><span class="bottom-line"></span><span>СТИЛЬ</span><span class="bottom-line"></span><span>ВЗАЄМОДІЯ</span><span class="scroll-cue">СКРОЛЬТЕ, ЩОБ ДОСЛІДИТИ ↓</span></div>
+      </section>
+
+      <section class="ticker" aria-label="Технології курсу"><div class="ticker-track"><span>HTML5</span><b>✳</b><span>CSS3</span><b>✳</b><span>JAVASCRIPT</span><b>✳</b><span>RESPONSIVE DESIGN</span><b>✳</b><span>ES6+</span><b>✳</b><span>HTML5</span><b>✳</b><span>CSS3</span><b>✳</b><span>JAVASCRIPT</span><b>✳</b><span>RESPONSIVE DESIGN</span><b>✳</b><span>ES6+</span><b>✳</b></div></section>
+
+      <section class="route section-wrap" id="route">
+        <div class="section-heading"><div><div class="eyebrow"><span class="section-number">01</span> НАВЧАЛЬНИЙ МАРШРУТ</div><h2>18 кроків.<br /><span>Один робочий стек.</span></h2></div><p>Курс рухається від основ розмітки до сучасних колекцій JavaScript. Оберіть етап — і подивіться, які навички складаються в цілісний вебпроєкт.</p></div>
+        <div class="route-tabs" role="tablist" aria-label="Фільтр практичних робіт"><button class="route-tab is-active" data-filter="all" role="tab" aria-selected="true">Усі етапи <span>18</span></button><button class="route-tab" data-filter="html" role="tab" aria-selected="false">01—08 <span>HTML / CSS</span></button><button class="route-tab" data-filter="js" role="tab" aria-selected="false">09—18 <span>JavaScript</span></button></div>
+        <div class="practice-grid" id="practice-grid" aria-live="polite"></div>
+        <div class="route-foot"><span class="mono">ПОСЛІДОВНІСТЬ МАЄ ЗНАЧЕННЯ</span><span>Кожна нова тема спирається на попередню <b>↗</b></span></div>
+      </section>
+
+      <section class="lab-section" id="lab">
+        <div class="section-wrap lab-wrap">
+          <div class="section-heading lab-heading"><div><div class="eyebrow"><span class="section-number">02</span> ІНТЕРАКТИВНА ЛАБОРАТОРІЯ</div><h2>Не просто<br /><span>прочитай. Запусти.</span></h2></div><p>Тут концепції з практичних перетворюються на маленькі інструменти. Спробуйте їх прямо в браузері.</p></div>
+          <div class="lab-grid">
+            <article class="lab-card text-lab"><div class="lab-card-head"><span class="lab-tag">ПР 09 · РЯДКИ</span><span class="lab-number">A/01</span></div><h3>Текст під<br />мікроскопом</h3><p>Введіть фразу — JavaScript порахує символи й слова.</p><label class="sr-only" for="text-input">Текст для аналізу</label><input id="text-input" type="text" value="Мій перший вебпроєкт" maxlength="80" /><div class="text-stats"><div><strong id="char-count">0</strong><small>СИМВОЛІВ</small></div><div><strong id="word-count">0</strong><small>СЛІВ</small></div><div><strong id="vowel-count">0</strong><small>ГОЛОСНИХ</small></div></div><div class="mini-code"><span>const words = text.trim().split(/\s+/)</span><span class="code-comment">// рядки + масиви</span></div></article>
+            <article class="lab-card catalog-lab"><div class="lab-card-head"><span class="lab-tag">ПР 15—17 · МАСИВИ</span><span class="lab-number">A/02</span></div><h3>Каталог<br />практик</h3><p>Фільтруйте та сортуйте теми — як дані в реальному застосунку.</p><div class="catalog-controls"><button class="catalog-filter is-selected" data-kind="all">Усі</button><button class="catalog-filter" data-kind="css">CSS</button><button class="catalog-filter" data-kind="js">JS</button><button class="sort-button" id="sort-button" aria-label="Змінити порядок сортування">↕</button></div><div class="catalog-list" id="catalog-list"></div><div class="catalog-total"><span>Знайдено тем</span><strong id="catalog-total">0</strong></div><div class="mini-code"><span>items.filter(…).sort(…)</span><span class="code-comment">// filter + sort</span></div></article>
+            <article class="lab-card form-lab"><div class="lab-card-head"><span class="lab-tag">ПР 06 · ФОРМИ</span><span class="lab-number">A/03</span></div><h3>Передайте<br />ідею далі</h3><p>Мініформа показує базову взаємодію та перевірку введених даних.</p><form id="idea-form" novalidate><label for="idea-name">Ваше ім’я</label><input id="idea-name" name="name" placeholder="Наприклад, Олена" required /><label for="idea-topic">Що хочете створити?</label><select id="idea-topic" name="topic"><option value="Сайт-портфоліо">Сайт-портфоліо</option><option value="Лендінг">Лендінг</option><option value="Інтерактивний сервіс">Інтерактивний сервіс</option></select><button class="button button-primary form-submit" type="submit">Сформувати ідею <span>↗</span></button><p class="form-result" id="form-result" role="status"></p></form><div class="mini-code"><span>if (name) { showMessage() }</span><span class="code-comment">// подія + умова</span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="principles section-wrap" id="about">
+        <div class="principle-copy"><div class="eyebrow"><span class="section-number">03</span> ПРО ПРОЄКТ</div><h2>Курс — це<br />не список тем.<br /><span>Це спосіб мислити.</span></h2><p>WEB/18 зібрав практики в одну історію: як спроєктувати структуру, зробити її доступною та виразною, а потім оживити даними й логікою.</p><a class="text-link" href="#top">Повернутися на початок <span>↑</span></a></div>
+        <div class="principle-list"><article><span class="principle-index">01</span><div><h3>Семантика перед декором</h3><p>Змістовні HTML-елементи роблять сторінку зрозумілою людям і браузерам.</p></div><span class="principle-glyph">⌘</span></article><article><span class="principle-index">02</span><div><h3>Адаптивність — це турбота</h3><p>Гнучка сітка й медіазапити зберігають зручність на будь-якому екрані.</p></div><span class="principle-glyph">▣</span></article><article><span class="principle-index">03</span><div><h3>Дані люблять порядок</h3><p>Функції, об’єкти й масиви допомагають описувати стан і перетворювати інформацію.</p></div><span class="principle-glyph">{ }</span></article><article><span class="principle-index">04</span><div><h3>Інтерфейс відповідає</h3><p>Події та умови перетворюють статичну сторінку на діалог із користувачем.</p></div><span class="principle-glyph">↗</span></article></div>
+      </section>
+
+      <section class="closing section-wrap"><div class="closing-kicker mono">КІНЕЦЬ МАРШРУТУ — ПОЧАТОК РОЗРОБКИ</div><h2>Що створиш<br />наступним<span>?</span></h2><a href="#lab" class="button button-light">Повернутись до лабораторії <span>↗</span></a><div class="closing-orb" aria-hidden="true"></div><div class="closing-stamp mono">MAKE<br />IT<br />WORK.</div></section>
+    </main>
+    <footer class="footer section-wrap"><a class="brand" href="#top"><span class="brand-mark">W</span><span>WEB<span class="brand-slash">/</span>18</span></a><p>Навчальний проєкт з основ веброзробки</p><span class="mono">HTML · CSS · JS · 2026</span></footer>
+  </body>
+</html>
