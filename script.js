@@ -1,107 +1,46 @@
-const practices = [
-  { n: "01", kind: "HTML", filter: "html", title: "HTML: каркас сторінки", desc: "Структура документа, теги та логіка розмітки." },
-  { n: "02", kind: "CSS", filter: "html", title: "CSS: стиль і правила", desc: "Селектори, каскад і перші візуальні рішення." },
-  { n: "03", kind: "CSS", filter: "html", title: "Блокова модель", desc: "Розміри, внутрішні й зовнішні відступи." },
-  { n: "04", kind: "CSS", filter: "html", title: "Позиціювання елементів", desc: "Керування шарами та розташуванням в інтерфейсі." },
-  { n: "05", kind: "HTML", filter: "html", title: "Семантична розмітка", desc: "Змістові елементи для доступної структури." },
-  { n: "06", kind: "HTML", filter: "html", title: "Форми та взаємодія", desc: "Поля, вибір і передавання даних користувача." },
-  { n: "07", kind: "CSS", filter: "html", title: "Анімація та ефекти", desc: "Переходи й рух, що пояснюють стан інтерфейсу." },
-  { n: "08", kind: "CSS", filter: "html", title: "Адаптивний дизайн", desc: "Гнучке компонування для різних екранів." },
-  { n: "09", kind: "JS", filter: "js", title: "Числа та рядки", desc: "Змінні, типи даних і текстові операції." },
-  { n: "10", kind: "JS", filter: "js", title: "Умови й перетворення", desc: "Логіка, перевірки та керування потоком." },
-  { n: "11", kind: "JS", filter: "js", title: "Цикли та алгоритми", desc: "Повторювані дії й крок за кроком до результату." },
-  { n: "12", kind: "JS", filter: "js", title: "Функції та аргументи", desc: "Перевикористовувана логіка з чіткими межами." },
-  { n: "13", kind: "JS", filter: "js", title: "Об’єкти й дані", desc: "Моделювання сутностей через властивості." },
-  { n: "14", kind: "JS", filter: "js", title: "Методи об’єктів", desc: "Поведінка, this та доступ до властивостей." },
-  { n: "15", kind: "JS", filter: "js", title: "Масиви та методи", desc: "Колекції даних і базові операції." },
-  { n: "16", kind: "JS", filter: "js", title: "Перебирання масивів", desc: "map, filter та інші функціональні методи." },
-  { n: "17", kind: "JS", filter: "js", title: "Сортування й агрегація", desc: "Порядок, порівняння та підсумки з даних." },
-  { n: "18", kind: "JS", filter: "js", title: "Сучасний JavaScript", desc: "Spread, destructuring, Map і Set." },
+const products = [
+  { kind: 'phone', category: 'iPhone', title: 'iPhone', description: 'Зв’язок, фото, робота й улюблені застосунки завжди поруч.', tint: '#dbe5fa', art: 'mini-phone' },
+  { kind: 'mac', category: 'Mac', title: 'MacBook', description: 'Портативний робочий простір для навчання, творчості й справ.', tint: '#e7dfed', art: 'mini-mac' },
+  { kind: 'tablet', category: 'iPad', title: 'iPad', description: 'Зручний формат для читання, нотаток, малювання та відео.', tint: '#f3e1d2', art: 'mini-ipad' },
+  { kind: 'watch', category: 'Watch', title: 'Apple Watch', description: 'Сповіщення, активність і корисна інформація на зап’ясті.', tint: '#e0e6f2', art: 'mini-watch' },
+  { kind: 'audio', category: 'Аудіо', title: 'AirPods', description: 'Бездротове прослуховування й швидке перемикання між справами.', tint: '#e6e5e1', art: 'mini-audio' },
+  { kind: 'mac', category: 'Mac', title: 'Настільний Mac', description: 'Компактні та потужні рішення для домашнього й робочого столу.', tint: '#dcebe7', art: 'mini-mac' }
 ];
-
-const grid = document.querySelector("#practice-grid");
-const tabs = [...document.querySelectorAll(".route-tab")];
-
-function renderPractices(filter = "all") {
-  const shown = practices.filter((item) => filter === "all" || item.filter === filter);
-  grid.innerHTML = shown.map((item) => `
-    <article class="practice-card">
-      <div class="card-top"><span class="card-id">ПР / ${item.n}</span><span class="card-kind">${item.kind}</span></div>
-      <h3>${item.title}</h3><p>${item.desc}</p><span class="card-arrow" aria-hidden="true">↗</span>
-    </article>`).join("");
-}
-
-tabs.forEach((tab) => tab.addEventListener("click", () => {
-  tabs.forEach((item) => {
-    const active = item === tab;
-    item.classList.toggle("is-active", active);
-    item.setAttribute("aria-selected", String(active));
+const grid = document.querySelector('#product-grid');
+const filters = [...document.querySelectorAll('.filter')];
+const dialog = document.querySelector('#product-dialog');
+function renderProducts(filter = 'all') {
+  grid.innerHTML = products.filter(item => filter === 'all' || item.kind === filter).map((item, index) => `
+    <article class="product-card" tabindex="0" role="button" data-index="${products.indexOf(item)}" aria-label="Дізнатися про ${item.title}">
+      <div class="product-card-top"><span class="product-type">${item.category.toUpperCase()}</span><span class="product-arrow">↗</span></div>
+      <h3>${item.title}</h3><p>${item.description}</p>
+      <div class="product-visual" style="--tint:${item.tint}">${item.art === 'mini-audio' ? '<div class="mini-audio"><i></i><i></i></div>' : `<div class="mini-device ${item.art}"></div>`}</div>
+      <span class="card-details">Детальніше <span aria-hidden="true">→</span></span>
+    </article>`).join('');
+  grid.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('click', () => showProduct(products[Number(card.dataset.index)]));
+    card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showProduct(products[Number(card.dataset.index)]); } });
   });
-  renderPractices(tab.dataset.filter);
-}));
-renderPractices();
-
-const textInput = document.querySelector("#text-input");
-const vowelPattern = /[аеєиіїоуюяaeiouy]/giu;
-function updateTextStats() {
-  const value = textInput.value;
-  const trimmed = value.trim();
-  document.querySelector("#char-count").textContent = [...value].length;
-  document.querySelector("#word-count").textContent = trimmed ? trimmed.split(/\s+/u).length : 0;
-  document.querySelector("#vowel-count").textContent = (value.match(vowelPattern) || []).length;
 }
-textInput.addEventListener("input", updateTextStats);
-updateTextStats();
-
-const catalogItems = [
-  { n: "01", title: "Семантична розмітка", kind: "HTML", group: "css" },
-  { n: "02", title: "Адаптивна сітка", kind: "CSS", group: "css" },
-  { n: "03", title: "Обробка масиву", kind: "filter()", group: "js" },
-  { n: "04", title: "Сортування даних", kind: "sort()", group: "js" },
-];
-let catalogKind = "all";
-let ascending = true;
-function renderCatalog() {
-  const list = catalogItems.filter((item) => catalogKind === "all" || item.group === catalogKind);
-  if (!ascending) list.reverse();
-  document.querySelector("#catalog-list").innerHTML = list.map((item) => `
-    <div class="catalog-row"><span class="row-index">${item.n}</span><b>${item.title}</b><em>${item.kind}</em></div>`).join("");
-  document.querySelector("#catalog-total").textContent = list.length;
+function showProduct(item) {
+  dialog.querySelector('.dialog-category').textContent = item.category;
+  dialog.querySelector('.dialog-title').textContent = item.title;
+  dialog.querySelector('.dialog-description').textContent = item.description + ' Пристрій можна використовувати окремо або разом з іншими продуктами Apple.';
+  dialog.querySelector('.dialog-art').style.background = `linear-gradient(135deg, ${item.tint}, #f5f5f7)`;
+  dialog.showModal();
 }
-document.querySelectorAll(".catalog-filter").forEach((button) => button.addEventListener("click", () => {
-  catalogKind = button.dataset.kind;
-  document.querySelectorAll(".catalog-filter").forEach((item) => item.classList.toggle("is-selected", item === button));
-  renderCatalog();
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(item => { item.classList.toggle('is-active', item === button); item.setAttribute('aria-pressed', item === button ? 'true' : 'false'); });
+  renderProducts(button.dataset.filter);
 }));
-document.querySelector("#sort-button").addEventListener("click", (event) => {
-  ascending = !ascending;
-  event.currentTarget.textContent = ascending ? "↕" : "↕";
-  event.currentTarget.setAttribute("aria-label", ascending ? "Порядок від першого до останнього" : "Порядок від останнього до першого");
-  renderCatalog();
+dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+dialog.querySelector('.dialog-done').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+const menuButton = document.querySelector('.menu-toggle');
+const mainNav = document.querySelector('.main-nav');
+menuButton.addEventListener('click', () => {
+  const open = mainNav.classList.toggle('is-open');
+  menuButton.setAttribute('aria-expanded', String(open));
 });
-renderCatalog();
-
-document.querySelector("#idea-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const name = document.querySelector("#idea-name").value.trim();
-  const result = document.querySelector("#form-result");
-  if (!name) {
-    result.textContent = "Введіть ім’я, щоб продовжити.";
-    document.querySelector("#idea-name").focus();
-    return;
-  }
-  const topic = document.querySelector("#idea-topic").value;
-  result.textContent = `${name}, ваш напрям: ${topic.toLowerCase()}. Ідею збережено локально.`;
-});
-
-const menuButton = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".main-nav");
-menuButton.addEventListener("click", () => {
-  const open = menuButton.getAttribute("aria-expanded") !== "true";
-  menuButton.setAttribute("aria-expanded", String(open));
-  nav.classList.toggle("is-open", open);
-});
-nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  nav.classList.remove("is-open");
-  menuButton.setAttribute("aria-expanded", "false");
-}));
+mainNav.addEventListener('click', event => { if (event.target.closest('a')) { mainNav.classList.remove('is-open'); menuButton.setAttribute('aria-expanded', 'false'); } });
+renderProducts();
